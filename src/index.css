@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-cream: #FDFBF7;
+  --color-blush: #F8E6E9;
+  --color-blush-deep: #F3D4DA;
+  --color-rose-border: #E8C5CD;
+  --color-burgundy: #461728;
+  --color-burgundy-soft: #5C2237;
+  --color-crimson: #A11B3F;
+  --color-crimson-hover: #881433;
+  --color-ink: #3A1522;
+  --color-ink-muted: #72505B;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FDFBF7;
+    color: #3A1522;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: #F3D4DA;
+    color: #461728;
+  }
+}
+
+/* Subtle film grain texture for cinematic story chapter */
+.film-grain {
+  background-image: radial-gradient(rgba(58, 21, 34, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: spin-slow 9s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: spin-slow 9s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-spin {
+    animation: none;
+  }
+}
